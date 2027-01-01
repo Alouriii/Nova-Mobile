@@ -1,0 +1,32 @@
+package com.yousefalouri.novamedia.data
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
+import org.junit.Test
+
+class ManifestUrlValidationTest {
+    @Test
+    fun acceptsHttpsManifestAndTrimsWhitespace() {
+        assertEquals(
+            "https://provider.example/manifest.json",
+            validateManifestUrl("  https://provider.example/manifest.json  "),
+        )
+    }
+
+    @Test
+    fun rejectsInsecureOrCredentialBearingUrls() {
+        assertThrows(IllegalArgumentException::class.java) {
+            validateManifestUrl("http://provider.example/manifest.json")
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            validateManifestUrl("https://user:password@provider.example/manifest.json")
+        }
+    }
+
+    @Test
+    fun rejectsUrlWithoutAValidHost() {
+        assertThrows(IllegalArgumentException::class.java) {
+            validateManifestUrl("https:///manifest.json")
+        }
+    }
+}
