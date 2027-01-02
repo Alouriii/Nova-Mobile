@@ -47,4 +47,19 @@ class ManifestUrlValidationTest {
             safeManifestDisplayUrl("https://provider.example/private/manifest?access_token=hidden"),
         )
     }
+
+    @Test
+    fun rejectsOverlongManifestUrl() {
+        assertThrows(IllegalArgumentException::class.java) {
+            validateManifestUrl("https://provider.example/" + "a".repeat(2_050))
+        }
+    }
+
+    @Test
+    fun preservesExplicitPortWithoutCredentialsInDisplayUrl() {
+        assertEquals(
+            "https://provider.example:8443/",
+            safeManifestDisplayUrl("https://provider.example:8443/private/manifest.json"),
+        )
+    }
 }

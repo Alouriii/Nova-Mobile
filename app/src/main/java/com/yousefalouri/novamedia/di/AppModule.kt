@@ -8,6 +8,7 @@ import com.yousefalouri.novamedia.data.CatalogCacheDao
 import com.yousefalouri.novamedia.data.CatalogRepository
 import com.yousefalouri.novamedia.data.NovaDatabase
 import com.yousefalouri.novamedia.data.MIGRATION_1_2
+import com.yousefalouri.novamedia.data.MIGRATION_2_3
 import com.yousefalouri.novamedia.data.RecentSearchDao
 import com.yousefalouri.novamedia.data.SourceDao
 import com.yousefalouri.novamedia.data.TmdbCatalogRepository
@@ -25,7 +26,7 @@ object AppModule {
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): NovaDatabase =
         Room.databaseBuilder(context, NovaDatabase::class.java, "nova-media.db")
-            .addMigrations(MIGRATION_1_2)
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
             .build()
 
     @Provides fun provideMediaStateDao(database: NovaDatabase): MediaStateDao = database.mediaStateDao()
