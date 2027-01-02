@@ -12,6 +12,10 @@ data class MediaItem(
     val rating: String,
     val duration: String,
     val art: String,
+    val posterUrl: String? = null,
+    val backdropUrl: String? = null,
+    val providerId: Int? = null,
+    val isDemo: Boolean = true,
 )
 
 val demoCatalog = listOf(
