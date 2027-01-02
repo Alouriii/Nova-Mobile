@@ -1027,7 +1027,7 @@ private fun SettingsScreen(state: NovaUiState, viewModel: NovaViewModel, onSourc
         }
         Spacer(Modifier.height(24.dp))
         Text("Nova Media", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-        Text(tr("Version 0.2.1 · Open source", "الإصدار 0.2.1 · مفتوح المصدر"), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(tr("Version 0.2.2 · Open source", "الإصدار 0.2.2 · مفتوح المصدر"), color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(tr("Developed by Yousef Alouri", "تطوير يوسف العلوري"), Modifier.padding(top = 6.dp))
         Text(
             tr(

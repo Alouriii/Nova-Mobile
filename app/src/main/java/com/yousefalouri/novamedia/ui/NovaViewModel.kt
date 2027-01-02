@@ -14,6 +14,7 @@ import com.yousefalouri.novamedia.data.RecentSearchEntity
 import com.yousefalouri.novamedia.data.SourceEntity
 import com.yousefalouri.novamedia.data.demoCatalog
 import com.yousefalouri.novamedia.data.MetadataProviderNotConfigured
+import com.yousefalouri.novamedia.data.PlaybackProgressPolicy
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Job
@@ -288,7 +289,10 @@ class NovaViewModel @Inject constructor(
             val saved = state.value.mediaStates.firstOrNull { it.contentId == item.id }
             val url = repository.storedPlaybackUri(item.id)
             if (url == null || saved == null) fallbackToDetails()
-            else onResume(url, saved.positionMs)
+            else onResume(
+                url,
+                PlaybackProgressPolicy.resumePosition(saved.positionMs, saved.durationMs),
+            )
         }
 
     fun loadDetails(item: MediaItem) {
