@@ -41,3 +41,13 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
         )
     }
 }
+
+val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE custom_list_items ADD COLUMN title TEXT NOT NULL DEFAULT ''")
+        db.execSQL("ALTER TABLE custom_list_items ADD COLUMN year INTEGER NOT NULL DEFAULT 0")
+        db.execSQL("ALTER TABLE custom_list_items ADD COLUMN kindName TEXT NOT NULL DEFAULT ''")
+        db.execSQL("ALTER TABLE custom_list_items ADD COLUMN posterUrl TEXT")
+        db.execSQL("ALTER TABLE custom_list_items ADD COLUMN backdropUrl TEXT")
+    }
+}

@@ -863,9 +863,25 @@ private fun LibraryScreen(state: NovaUiState, viewModel: NovaViewModel, onOpen: 
                 else -> false
             }
         }
-        val selectedCustomIds = if (selected.startsWith("custom:")) state.selectedListItems.map { it.contentId }.toSet() else emptySet()
         val visibleItems = if (selected.startsWith("custom:")) {
-            selectedCustomIds.mapNotNull(itemMap::get)
+            state.selectedListItems.mapNotNull { saved ->
+                itemMap[saved.contentId] ?: if (saved.title.isBlank()) null else MediaItem(
+                    id = saved.contentId,
+                    title = saved.title,
+                    year = saved.year,
+                    kind = saved.kindName.takeIf { it.isNotBlank() }
+                        ?.let { runCatching { MediaKind.valueOf(it) }.getOrNull() }
+                        ?: MediaKind.MOVIE,
+                    genre = "",
+                    summary = "",
+                    rating = "",
+                    duration = "",
+                    art = "✦",
+                    posterUrl = saved.posterUrl,
+                    backdropUrl = saved.backdropUrl,
+                    isDemo = false,
+                )
+            }.distinctBy { it.id }
         } else {
             states.mapNotNull { itemMap[it.contentId] }
         }
@@ -949,7 +965,7 @@ private fun SourcesScreen(state: NovaUiState, viewModel: NovaViewModel) {
                             TextButton(
                                 onClick = { viewModel.refreshSource(source) },
                                 enabled = !state.sourceBusy,
-                            ) { Text(tr("Load page ${state.currentCatalogPage + 1}", "تحميل الصفحة ${state.currentCatalogPage + 1}")) }
+                            ) { Text(tr("Refresh source", "تحديث المصدر")) }
                             Text(
                                 listOfNotNull(
                                     source.version.takeIf(String::isNotBlank)?.let { "v$it" },
@@ -990,6 +1006,7 @@ private fun SettingsScreen(state: NovaUiState, viewModel: NovaViewModel, onSourc
         OutlinedButton(
             onClick = {
                 val next = if (language == "ar") "en" else "ar"
+                viewModel.setAppLanguage(next)
                 AppCompatDelegate.setApplicationLocales(androidx.core.os.LocaleListCompat.forLanguageTags(next))
             },
             modifier = Modifier.fillMaxWidth(),
@@ -1010,7 +1027,7 @@ private fun SettingsScreen(state: NovaUiState, viewModel: NovaViewModel, onSourc
         }
         Spacer(Modifier.height(24.dp))
         Text("Nova Media", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-        Text(tr("Version 0.2.0 · Open source", "الإصدار 0.2.0 · مفتوح المصدر"), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(tr("Version 0.2.1 · Open source", "الإصدار 0.2.1 · مفتوح المصدر"), color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(tr("Developed by Yousef Alouri", "تطوير يوسف العلوري"), Modifier.padding(top = 6.dp))
         Text(
             tr(

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 - 2027-01-02
+
+- Preserve custom-list title, poster, and kind metadata across catalog changes and app restarts.
+- Add the Room 2 to 3 migration and cover it with instrumentation coverage.
+- Persist the selected app language through DataStore.
+- Correct source refresh controls and expand manifest URL validation tests.
+
 ## 0.2.0 - 2027-01-01
 
 - Add optional TMDB metadata catalogs, search, details, seasons, and episodes.

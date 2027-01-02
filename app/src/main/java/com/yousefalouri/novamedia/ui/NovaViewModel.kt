@@ -62,6 +62,7 @@ data class NovaUiState(
     val detailsLoading: Boolean = false,
     val detailsMessage: String? = null,
     val tokenConfigured: Boolean = false,
+    val appLanguage: String = "en",
 )
 
 @HiltViewModel
@@ -83,11 +84,12 @@ class NovaViewModel @Inject constructor(
         repository.tmdbToken,
         repository.customLists,
         repository.recentSearches,
+        repository.appLanguage,
         selectedList,
         selectedList.flatMapLatest { id -> id?.let(repository::listItems) ?: flowOf(emptyList()) },
         transient,
     ) { values ->
-        val temporary = values[8] as NovaUiState
+        val temporary = values[9] as NovaUiState
         temporary.copy(
             mediaStates = values[0] as List<MediaStateEntity>,
             sources = values[1] as List<SourceEntity>,
@@ -95,8 +97,9 @@ class NovaViewModel @Inject constructor(
             tokenConfigured = !(values[3] as String?).isNullOrBlank(),
             customLists = values[4] as List<CustomListEntity>,
             recentSearches = values[5] as List<RecentSearchEntity>,
-            selectedListId = values[6] as String?,
-            selectedListItems = values[7] as List<CustomListItemEntity>,
+            appLanguage = values[6] as String,
+            selectedListId = values[7] as String?,
+            selectedListItems = values[8] as List<CustomListItemEntity>,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), NovaUiState())
 
@@ -113,6 +116,9 @@ class NovaViewModel @Inject constructor(
     fun toggleFavorite(id: String) = viewModelScope.launch { repository.toggleFavorite(id) }
     fun toggleWatched(id: String) = viewModelScope.launch { repository.toggleWatched(id) }
     fun setDarkTheme(enabled: Boolean) = viewModelScope.launch { repository.setDarkTheme(enabled) }
+    fun setAppLanguage(languageTag: String) = viewModelScope.launch {
+        repository.setAppLanguage(languageTag)
+    }
     fun setTmdbToken(token: String) = viewModelScope.launch {
         try {
             repository.saveTmdbToken(token)
@@ -255,7 +261,7 @@ class NovaViewModel @Inject constructor(
     }
     fun addToList(id: String, item: MediaItem) = viewModelScope.launch {
         try {
-            repository.addToList(id, item.id)
+            repository.addToList(id, item)
             transient.value = transient.value.copy(listMessage = null)
         } catch (error: Exception) {
             transient.value = transient.value.copy(listMessage = error.message ?: "Could not add title to list.")

@@ -2,6 +2,7 @@ package com.yousefalouri.novamedia.data
 
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.edit
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.ByteArrayOutputStream
@@ -33,8 +34,15 @@ class NovaRepository @Inject constructor(
     val isDarkTheme: Flow<Boolean> = context.settingsStore.data.map {
         it[booleanPreferencesKey("dark_theme")] ?: true
     }
+    val appLanguage: Flow<String> = context.settingsStore.data.map {
+        it[stringPreferencesKey("app_language")] ?: "en"
+    }
     suspend fun setDarkTheme(enabled: Boolean) {
         context.settingsStore.edit { it[booleanPreferencesKey("dark_theme")] = enabled }
+    }
+    suspend fun setAppLanguage(languageTag: String) {
+        val normalized = languageTag.lowercase().let { if (it == "ar") "ar" else "en" }
+        context.settingsStore.edit { it[stringPreferencesKey("app_language")] = normalized }
     }
 
     suspend fun saveTmdbToken(token: String) = tokenStore.saveTmdbToken(token)
@@ -170,8 +178,18 @@ class NovaRepository @Inject constructor(
 
     suspend fun removeList(id: String) = customListDao.deleteList(id)
     fun listItems(id: String): Flow<List<CustomListItemEntity>> = customListDao.observeItems(id)
-    suspend fun addToList(listId: String, contentId: String) {
-        customListDao.addItem(CustomListItemEntity(listId, contentId))
+    suspend fun addToList(listId: String, item: MediaItem) {
+        customListDao.addItem(
+            CustomListItemEntity(
+                listId = listId,
+                contentId = item.id,
+                title = item.title,
+                year = item.year,
+                kindName = item.kind.name,
+                posterUrl = item.posterUrl,
+                backdropUrl = item.backdropUrl,
+            ),
+        )
     }
     suspend fun removeFromList(listId: String, contentId: String) = customListDao.removeItem(listId, contentId)
 

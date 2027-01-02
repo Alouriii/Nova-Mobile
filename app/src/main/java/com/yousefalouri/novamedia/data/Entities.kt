@@ -52,6 +52,11 @@ data class CustomListItemEntity(
     val listId: String,
     val contentId: String,
     val addedAt: Long = System.currentTimeMillis(),
+    @ColumnInfo(defaultValue = "''") val title: String = "",
+    @ColumnInfo(defaultValue = "0") val year: Int = 0,
+    @ColumnInfo(defaultValue = "''") val kindName: String = "",
+    val posterUrl: String? = null,
+    val backdropUrl: String? = null,
 )
 
 @Entity(tableName = "recent_searches")
