@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Avoid installing the removed Android SDK `tools` package in CI.
+
 ## 0.2.2 - 2027-01-02
 
 - Extract playback progress rules for tested resume and watched behavior.
