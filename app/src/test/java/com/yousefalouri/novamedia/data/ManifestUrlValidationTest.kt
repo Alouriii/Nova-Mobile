@@ -29,4 +29,22 @@ class ManifestUrlValidationTest {
             validateManifestUrl("https:///manifest.json")
         }
     }
+
+    @Test
+    fun rejectsFragmentsAndUnsupportedSchemes() {
+        assertThrows(IllegalArgumentException::class.java) {
+            validateManifestUrl("https://provider.example/manifest.json#settings")
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            validateManifestUrl("file:///data/local/manifest.json")
+        }
+    }
+
+    @Test
+    fun sourceDisplayUrlDoesNotExposePathOrQueryTokens() {
+        assertEquals(
+            "https://provider.example/",
+            safeManifestDisplayUrl("https://provider.example/private/manifest?access_token=hidden"),
+        )
+    }
 }

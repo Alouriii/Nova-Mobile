@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 - 2027-01-01
+
+- Add optional TMDB metadata catalogs, search, details, seasons, and episodes.
+- Encrypt user TMDB access tokens and playback URLs with Android Keystore.
+- Persist custom lists and recent searches; migrate existing Room databases.
+- Add external SRT/WebVTT subtitle selection and player seek/fullscreen controls.
+- Add artifact upload to the Android CI workflow.
+
 ## 0.1.0 - 2027-01-01
 
 - Initial Android Compose app structure and original Nova Media visual identity.
