@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 - 2027-01-02
+
+- Extract playback progress rules for tested resume and watched behavior.
+- Restart completed playback from the beginning and preserve valid resume positions.
+- Add Android instrumentation test runner and Espresso dependencies.
+
 ## 0.2.1 - 2027-01-02
 
 - Preserve custom-list title, poster, and kind metadata across catalog changes and app restarts.

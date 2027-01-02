@@ -71,10 +71,10 @@ class NovaRepository @Inject constructor(
         val old = mediaStateDao.get(contentId) ?: MediaStateEntity(contentId)
         mediaStateDao.put(
             old.copy(
-                positionMs = positionMs.coerceAtLeast(0),
-                durationMs = durationMs.coerceAtLeast(0),
+                positionMs = PlaybackProgressPolicy.normalizedPosition(positionMs),
+                durationMs = PlaybackProgressPolicy.normalizedDuration(durationMs),
                 mediaUri = mediaUri.takeIf { it.startsWith("content://", ignoreCase = true) },
-                watched = durationMs > 0 && positionMs >= durationMs * 0.9,
+                watched = PlaybackProgressPolicy.isWatched(positionMs, durationMs),
                 updatedAt = System.currentTimeMillis(),
             ),
         )
